@@ -1,11 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Green Earth</title>
-</head>
-<body>
-  
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green Earth</title>
+
+    <!-- Tailwind css & daisyUi link  -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- font-awesome cdn -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="max-w-[1920px] mx-auto">
+    <header class="">
+      <nav
+        class="lg:h-24 h-12 bg-[#15803D] flex items-center lg:px-24 shadow-sm"
+      >
+        <div class="navbar">
+          <div class="navbar-start flex items-center">
+            <div class="dropdown dropdown-button lg:hidden">
+              <div tabindex="0" role="button" class="text-white">
+                <i class="fa-solid fa-bars"></i>
+              </div>
+              <ul
+                tabindex="0"
+                class="dropdown-content menu bg-[#15803D] rounded-ee ml-[-10px] mt-3 z-1 w-32 p-2 text-white"
+              >
+                <li><a href="" class="hover:text-blue-500">About</a></li>
+                <li><a href="" class="hover:text-blue-500">Gallery</a></li>
+                <li><a href="" class="hover:text-blue-500">Plant a Tree</a></li>
+              </ul>
+            </div>
+            <div class="w-15 h-15 hidden lg:flex">
+              <img src="./assets/logo.png" alt="" />
+            </div>
+            <span class="font-semibold lg:text-4xl text-lg ml-2 text-white"
+              >Green Earth</span
+            >
+          </div>
+          <div class="navbar-center hidden lg:flex">
+            <ul
+              class="flex justify-center items-center gap-8 text-xl text-white"
+            >
+              <li><a href="" class="hover:text-blue-500">About</a></li>
+              <li><a href="" class="hover:text-blue-500">Gallery</a></li>
+              <li><a href="" class="hover:text-blue-500">Plant a Tree</a></li>
+            </ul>
+          </div>
+          <div class="navbar-end">
+            <button
+              class="btn btn-sm lg:btn-lg bg-[#FACC15] rounded-full lg:rounded-full text-[#15803D] lg:text-xl text-xs h-6 lg:p-6 border-none shadow-none"
+            >
+              Plant a Tree
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- <div style="background-color: blueviolet">
+      <img src="./assets/seedling-9135592_640.png" alt="" />
+    </div> -->
+  </body>
 </html>
