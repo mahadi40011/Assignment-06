@@ -22,7 +22,7 @@
       referrerpolicy="no-referrer"
     />
   </head>
-  <body class="max-w-[1920px] mx-auto">
+  <body class="max-w-[1920px] mx-auto bg-[#F0FDF4]">
     <!-- header section  -->
     <header class="">
       <!-- navbar section  -->
@@ -71,13 +71,10 @@
           </div>
         </div>
       </nav>
-    </header>
 
-    <!-- main section  -->
-    <main>
       <!-- banner section  -->
-      <div
-        class="banner lg:bg-[url('./assets/hero-leaf1.png'),_url('./assets/hero-leaf2.png')] bg-no-repeat bg-[position:left,_right] bg-[#CFF0DC] h-fit w-full flex flex-col justify-center items-center lg:space-y-5 space-y-2 lg:py-24 py-10 px-4"
+      <section
+        class="banner lg:bg-[url('./assets/hero-leaf1.png'),_url('./assets/hero-leaf2.png')] bg-no-repeat bg-[position:left_bottom,_right_bottom] bg-[#CFF0DC] h-fit w-full flex flex-col justify-center items-center lg:space-y-5 space-y-2 lg:py-24 py-10 px-4"
       >
         <h1 class="font-bold lg:text-6xl text-3xl text-center">
           Plant a Tree, Grow a Future
@@ -91,8 +88,37 @@
         >
           Get Involved
         </button>
-      </div>
+      </section>
+    </header>
+
+    <!-- main section  -->
+    <main class="w-[86%] mx-auto">
+
+      <!-- About the Campaign section  -->
+      <section class="lg:mt-24 mt-12">
+        <h3 class="lg:text-4xl text-2xl font-semibold text-center">About the Campaign</h3>
+        <div
+          class="flex flex-col lg:flex-row justify-center items-center lg:gap-7 gap-4 lg:w-[70%] w-full mx-auto lg:mt-10 mt-4"
+        >
+          <div class="lg:w-1/2 w-full">
+            <img class="w-full rounded-xl shadow" src="./assets/about.png" alt="" />
+          </div>
+          <div class="lg:w-1/2 w-full lg:text-lg text-sm text-gray-500 font-medium">
+            <p class="lg:text-left text-justify">
+              Green Earth is a global tree plantation initiative dedicated to
+              fighting climate change. Since our start, we’ve planted over
+              500,000 trees worldwide. By joining our campaign, you help restore
+              forests, create habitats for wildlife, and combat global warming.
+            </p>
+            <ul class="list-disc lg:ml-8 ml-6 lg:mt-6 mt-2">
+              <li>Restoration of natural habitats</li>
+              <li>Improvement of air quality</li>
+              <li>Support for local communities</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
->
+    >
   </body>
 </html>
