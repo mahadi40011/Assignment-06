@@ -23,76 +23,109 @@
     />
   </head>
   <body class="max-w-[1920px] mx-auto bg-[#F0FDF4]">
-    <!-- header section  -->
-    <header class="">
-      <!-- navbar section  -->
-      <nav
-        class="lg:h-24 h-12 bg-[#15803D] flex items-center lg:px-24 shadow-sm"
-      >
-        <div class="navbar">
-          <div class="navbar-start flex items-center">
-            <div class="dropdown dropdown-button lg:hidden">
-              <div tabindex="0" role="button" class="text-white">
-                <i class="fa-solid fa-bars"></i>
-              </div>
-              <ul
-                tabindex="0"
-                class="dropdown-content menu bg-[#15803D] rounded-ee ml-[-10px] text-sm mt-3 z-1 w-32 p-2 text-white"
-              >
-                <li><a href="#" class="hover:text-blue-500">About</a></li>
-                <li><a href="#" class="hover:text-blue-500">Gallery</a></li>
-                <li>
-                  <a href="#" class="hover:text-blue-500">Plant a Tree</a>
-                </li>
-              </ul>
+    <!-- navbar section  -->
+    <nav
+      class="sticky top-0 lg:h-24 h-12 bg-[#15803D] flex items-center lg:px-24 shadow-sm"
+    >
+      <div class="navbar">
+        <div class="navbar-start flex items-center">
+          <div class="dropdown dropdown-button lg:hidden">
+            <div tabindex="0" role="button" class="text-white">
+              <i class="fa-solid fa-bars"></i>
             </div>
-            <div class="w-15 h-15 hidden lg:flex">
-              <img src="./assets/logo.png" alt="" />
-            </div>
-            <span class="font-semibold lg:text-4xl text-lg ml-2 text-white"
-              >Green Earth</span
-            >
-          </div>
-          <div class="navbar-center hidden lg:flex">
             <ul
-              class="flex justify-center items-center gap-8 text-xl text-white"
+              tabindex="0"
+              class="dropdown-content menu bg-[#15803D] rounded-ee ml-[-10px] text-sm mt-3 z-1 w-32 p-2 text-white"
             >
-              <li><a href="#" class="hover:text-blue-500">About</a></li>
-              <li><a href="#" class="hover:text-blue-500">Gallery</a></li>
-              <li><a href="#" class="hover:text-blue-500">Plant a Tree</a></li>
+              <li><a class="hover:text-blue-500">About</a></li>
+              <li><a class="hover:text-blue-500">Gallery</a></li>
+              <li>
+                <a class="hover:text-blue-500">Plant a Tree</a>
+              </li>
             </ul>
           </div>
-          <div class="navbar-end">
-            <button
-              class="btn btn-sm lg:btn-lg bg-[#FACC15] rounded-full text-[#15803D] lg:text-xl text-xs h-6 lg:p-6 border-none shadow-none"
-            >
-              Plant a Tree
-            </button>
+          <div class="w-15 h-15 hidden lg:flex">
+            <img src="./assets/logo.png" alt="" />
           </div>
+          <span class="font-semibold lg:text-4xl text-lg ml-2 text-white"
+            >Green Earth</span
+          >
         </div>
-      </nav>
+        <div class="navbar-center hidden lg:flex">
+          <ul class="flex justify-center items-center gap-8 text-xl text-white">
+            <li><a class="hover:text-blue-500">About</a></li>
+            <li><a class="hover:text-blue-500">Gallery</a></li>
+            <li><a class="hover:text-blue-500">Plant a Tree</a></li>
+          </ul>
+        </div>
+        <div class="navbar-end">
+          <button
+            class="btn btn-sm lg:btn-lg bg-[#FACC15] rounded-full text-[#15803D] lg:text-xl text-xs h-6 lg:p-6 border-none shadow-none"
+          >
+            Plant a Tree
+          </button>
+        </div>
+      </div>
+    </nav>
 
-      <!-- banner section  -->
-      <section
-        class="banner lg:bg-[url('./assets/hero-leaf1.png'),_url('./assets/hero-leaf2.png')] bg-no-repeat bg-[position:left_bottom,_right_bottom] bg-[#CFF0DC] h-fit w-full flex flex-col justify-center items-center lg:space-y-5 space-y-2 lg:py-24 py-10 px-4"
+    <!-- banner section  -->
+    <section
+      class="banner lg:bg-[url('./assets/hero-leaf1.png'),_url('./assets/hero-leaf2.png')] bg-no-repeat bg-[position:left_bottom,_right_bottom] bg-[#CFF0DC] h-fit w-full flex flex-col justify-center items-center lg:space-y-5 space-y-2 lg:py-24 py-10 px-4"
+    >
+      <h1 class="font-bold lg:text-6xl text-3xl text-center">
+        Plant a Tree, Grow a Future
+      </h1>
+      <p class="lg:text-xl text-gray-500 text-center">
+        Join our mission to plant 1 million trees and make the Earth greener for
+        future <span class="hidden lg:inline"><br /></span>generations.
+      </p>
+      <button
+        class="btn bg-[#FACC15] rounded-full text-[#15803D] lg:text-xl lg:p-6 h-8 border-none shadow-none mt-3"
       >
-        <h1 class="font-bold lg:text-6xl text-3xl text-center">
-          Plant a Tree, Grow a Future
-        </h1>
-        <p class="lg:text-xl text-gray-500 text-center">
-          Join our mission to plant 1 million trees and make the Earth greener
-          for future <span class="hidden lg:inline"><br /></span>generations.
-        </p>
-        <button
-          class="btn bg-[#FACC15] rounded-full text-[#15803D] lg:text-xl lg:p-6 h-8 border-none shadow-none mt-3"
-        >
-          Get Involved
-        </button>
-      </section>
-    </header>
+        Get Involved
+      </button>
+    </section>
 
     <!-- main section  -->
     <main class="w-[86%] mx-auto">
+      <!-- Choose Your Trees section -->
+      <section class="mt-24">
+        <h3 class="text-4xl font-bold text-center">Choose Your Trees</h3>
+        <div class="flex h-screen gap-6">
+          <div class="w-60 flex flex-col">
+            <h3>all categories</h3>
+            <button class="hover:bg-sky-500 text-left p-2">hello</button>
+            <button class="hover:bg-sky-500 text-left p-2">hello</button>
+            <button class="hover:bg-sky-500 text-left p-2">hello</button>
+            <button class="hover:bg-sky-500 text-left p-2">hello</button>
+            <button class="hover:bg-sky-500 text-left p-2">hello</button>
+            <button class="hover:bg-sky-500 text-left p-2">hello</button>
+            <button class="hover:bg-sky-500 text-left p-2">hello</button>
+          </div>
+          <div class="flex-1 overflow-y-auto border">
+            <div class="grid grid-cols-3 gap-7">
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+              <div class="border h-60 bg-slate-700"></div>
+            </div>
+          </div>
+          <div class="col-span-1 h-screen w-60">add to cart</div>
+        </div>
+      </section>
+
       <!-- About the Campaign section  -->
       <section class="lg:mt-24 mt-12">
         <h3 class="lg:text-4xl text-2xl font-bold text-center">
@@ -117,7 +150,9 @@
               500,000 trees worldwide. By joining our campaign, you help restore
               forests, create habitats for wildlife, and combat global warming.
             </p>
-            <ul class="list-disc lg:ml-8 ml-6 lg:mt-6 mt-2 lg:text-xl font-medium">
+            <ul
+              class="list-disc lg:ml-8 ml-6 lg:mt-6 mt-2 lg:text-xl font-medium"
+            >
               <li>Restoration of natural habitats</li>
               <li>Improvement of air quality</li>
               <li>Support for local communities</li>
@@ -130,20 +165,85 @@
     <!-- Our Impact section  -->
     <section class="lg:mt-24 mt-12 bg-[#CFF0DC] py-8 lg:py-24">
       <h3 class="lg:text-4xl text-2xl font-bold text-center">Our Impact</h3>
-      <div class=" grid lg:grid-cols-3 grid-cols-1 gap-3 lg:gap-12 w-[86%] mx-auto lg:mt-10 mt-4">
-        <div class="bg-white rounded-2xl lg:py-10 py-4 flex flex-col justify-center items-center lg:space-y-4">
-          <span class="lg:text-4xl text-2xl text-[#15803D] font-bold">500K+</span>
+      <div
+        class="grid lg:grid-cols-3 grid-cols-1 gap-3 lg:gap-12 w-[86%] mx-auto lg:mt-10 mt-4"
+      >
+        <div
+          class="bg-white rounded-2xl lg:py-10 py-4 flex flex-col justify-center items-center lg:space-y-4"
+        >
+          <span class="lg:text-4xl text-2xl text-[#15803D] font-bold"
+            >500K+</span
+          >
           <p class="lg:text-xl text-gray-500 font-medium">Trees Planted</p>
         </div>
-        <div class="bg-white rounded-2xl lg:py-10 py-4 flex flex-col justify-center items-center lg:space-y-4">
-          <span class="lg:text-4xl text-2xl text-[#15803D] font-bold">120+</span>
-          <p class="lg:text-xl text-gray-500 font-medium">Communities Involved</p>
+        <div
+          class="bg-white rounded-2xl lg:py-10 py-4 flex flex-col justify-center items-center lg:space-y-4"
+        >
+          <span class="lg:text-4xl text-2xl text-[#15803D] font-bold"
+            >120+</span
+          >
+          <p class="lg:text-xl text-gray-500 font-medium">
+            Communities Involved
+          </p>
         </div>
-        <div class="bg-white rounded-2xl lg:py-10 py-4 flex flex-col justify-center items-center lg:space-y-4">
+        <div
+          class="bg-white rounded-2xl lg:py-10 py-4 flex flex-col justify-center items-center lg:space-y-4"
+        >
           <span class="lg:text-4xl text-2xl text-[#15803D] font-bold">30+</span>
           <p class="lg:text-xl text-gray-500 font-medium">Countries Reached</p>
-        </div> 
+        </div>
       </div>
     </section>
+
+    <!-- Plant a Tree Today section  -->
+    <section class="bg-[#166534] lg:py-24 pt-8 pb-4">
+      <div class="max-w-[650px] mx-auto px-4">
+        <h3 class="lg:text-4xl text-2xl font-bold text-center text-white">
+          Plant a Tree Today
+        </h3>
+        <form
+          class="flex flex-col lg:gap-3 gap-2 bg-[#15803D] lg:p-10 p-4 rounded-lg lg:mt-10 mt-4"
+          action=""
+        >
+          <input
+            class="input w-full bg-white rounded-lg focus:outline-none border-none lg:text-xl text-gray-500 font-medium lg:py-6 h-8"
+            type="text"
+            placeholder="Your Name"
+          />
+          <input
+            class="input w-full bg-white rounded-lg focus:outline-none border-none lg:text-xl text-gray-500 font-medium lg:py-6 h-8"
+            type="text"
+            placeholder="Your Email Address"
+          />
+          <select
+            class="select w-full bg-white rounded-lg focus:outline-none border-none lg:text-xl text-gray-500 font-medium lg:h-12 h-8"
+          >
+            <option
+              disabled
+              selected
+              class="lg:text-xl text-gray-500 font-medium"
+            >
+              Number of Trees
+            </option>
+            <option class="lg:text-xl text-gray-500 font-medium">
+              1 Tree - $5
+            </option>
+            <option class="lg:text-xl text-gray-500 font-medium">
+              5 Trees - $25
+            </option>
+            <option class="lg:text-xl text-gray-500 font-medium">
+              10 Trees - $50
+            </option>
+          </select>
+          <button
+            type="button"
+            class="btn bg-[#FACC15] rounded-full text-[#15803D] font-medium lg:text-xl lg:p-6 h-8 border-none shadow-none"
+          >
+            Donate Now
+          </button>
+        </form>
+      </div>
+    </section>
+    
   </body>
 </html>
