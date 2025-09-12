@@ -99,7 +99,7 @@
         <div class="flex flex-col lg:flex-row lg:h-[680px] h-fit gap-3 lg:mt-10 mt-4">
           <!--Category sidebar -->
           <div class="lg:w-52 w-full lg:h-full h-fit flex flex-col lg:justify-start justify-center mx-auto">
-            <h3 class="font-bold lg:text-2xl text-xl lg:mb-4 mb-1 lg:text-left text-center">Categories</h3>
+            <h3 class="font-bold lg:text-2xl text-xl lg:mb-4 mb-2 lg:text-left text-center">Categories</h3>
             <div id="category-btn-container" class="flex flex-col lg:gap-2 gap-1 overflow-y-auto text-center">
               <!-- category btn data load from api & display here -->
             </div>
@@ -135,22 +135,8 @@
 
       <!-- Tree Modal section -->
       <!-- Open the modal using ID.showModal() method -->
-      <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
-        <div class="modal-box lg:space-y-3 space-y-1">
-          <h3 class="lg:text-3xl text-2xl font-bold">Tree name</h3>
-          <div class="lg:h-60 h-48">
-            <img class="h-full w-full" src="./assets/about.png" alt="">
-          </div>
-          <h3 class="lg:text-xl text-base"><span class="font-bold">Category: </span> category name</h3>
-          <h3 class="lg:text-xl text-base"><span class="font-bold">Price: </span> ৳546765</h3>
-          <p class=" lg:text-xl text-base"><span class="font-bold">Description: </span>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt fuga, maiores hic sit molestias facere adipisci qui quas reiciendis accusamus!</p>
-          <div class="modal-action">
-            <form method="dialog">
-              <!-- if there is a button in form, it will close the modal -->
-              <button class="btn hover:bg-[#15803D] hover:text-white">Close</button>
-            </form>
-          </div>
-        </div>
+      <dialog id="plant_details" class="modal modal-bottom sm:modal-middle">
+        <!-- Modal will be display here -->
       </dialog>
 
       <!-- About the Campaign section  -->

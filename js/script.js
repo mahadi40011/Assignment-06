@@ -62,7 +62,6 @@ const plantsByCategory = (id) => {
 
 //display plants by category
 const displayPlants = (plantCards) => {
-  console.log(plantCards)
   const plantCardContainer = document.getElementById("plant-card-container");
   plantCardContainer.innerHTML = "";
 
@@ -74,7 +73,7 @@ const displayPlants = (plantCards) => {
         <img class="h-full w-full rounded-lg" src="${plantCard.image}" alt="">
       </div>
       <div class="mt-3 space-y-2">
-        <h2 class="font-bold cursor-pointer hover:text-blue-700 w-fit"  onclick="my_modal_5.showModal()">${plantCard.name}</h2>
+        <h2 class="font-bold cursor-pointer hover:text-blue-700 w-fit"  onclick="plantDetails(${plantCard.id})">${plantCard.name}</h2>
         <p class="text-sm text-justify text-gray-600">${plantCard.description}</p>
         <div class="flex justify-between items-center">
           <span class="bg-[#DCFCE7] py-2 px-4 rounded-full font-semibold">${plantCard.category}</span>
@@ -88,8 +87,42 @@ const displayPlants = (plantCards) => {
       </button>
     </div> 
     `;
-    plantCardContainer.append(cardContainer)
+    plantCardContainer.append(cardContainer);
   });
+};
+
+//Load Plants details
+const plantDetails = (id) => {
+  fetch(`https://openapi.programming-hero.com/api/plant/${id}`)
+    .then((res) => res.json())
+    .then((data) => displayPlantDetails(data.plants));
+};
+
+//modal
+// display plants details
+const displayPlantDetails = (details) => {
+  const modal = document.getElementById("plant_details");
+  modal.innerHTML = "";
+
+  const detailsCard = document.createElement("div");
+  detailsCard.innerHTML = `
+  <div class="modal-box lg:space-y-3 space-y-1">
+    <h3 class="lg:text-3xl text-2xl font-bold">${details.name}</h3>
+    <div class="lg:h-60 h-48">
+      <img class="h-full w-full rounded-lg" src="${details.image}" alt="">
+    </div>
+    <h3 class="lg:text-xl text-base"><span class="font-bold">Category: </span>${details.category}</h3>
+    <h3 class="lg:text-xl text-base"><span class="font-bold">Price: </span>৳${details.price}</h3>
+    <p class=" lg:text-xl text-base"><span class="font-bold">Description: </span>${details.description}</p>
+    <div class="modal-action">
+      <form method="dialog">
+        <button class="btn hover:bg-[#15803D] hover:text-white">Close</button>
+      </form>
+    </div>
+  </div>
+  `;
+  modal.append(detailsCard)
+  modal.showModal();
 };
 
 loadCategoryBtns();
