@@ -22,7 +22,7 @@ const displayCategoryBtns = (categoryBtns) => {
   categoryBtnsContainer.innerHTML = "";
   categoryBtnsContainer.innerHTML = `
   <div>
-    <button id="category-btn-0" onclick="allPlants()" class="hover:bg-[#15803D] hover:text-white hover:cursor-pointer bg-white lg:bg-transparent lg:w-full w-52 rounded-lg font-bold text-gray-700 lg:text-xl lg:text-left text-center lg:p-[10px] p-1 px-2">All Category</button>
+    <button id="category-btn-0" onclick="allPlants()" class="active hover:bg-[#15803D] hover:text-white hover:cursor-pointer bg-white lg:bg-transparent lg:w-full w-52 rounded-lg font-bold text-gray-700 lg:text-xl lg:text-left text-center lg:p-[10px] p-1 px-2">All Category</button>
   </div>
   `;
 
@@ -35,6 +35,50 @@ const displayCategoryBtns = (categoryBtns) => {
     categoryBtnsContainer.append(btn);
   });
 };
+
+//load default plans
+const defaultLoadPlants = () => {
+  fetch("https://openapi.programming-hero.com/api/plants")
+    .then((res) => res.json())
+    .then((data) =>  {
+      removeActiveClass();
+      displayDefault(data.plants)
+    });
+};
+
+// Show all plants by default
+const displayDefault = (plantCards) => {
+  const plantCardContainer = document.getElementById("plant-card-container");
+  plantCardContainer.innerHTML = "";
+
+  plantCards.forEach((plantCard) => {
+    const cardContainer = document.createElement("div");
+    cardContainer.innerHTML = `
+    <div class="rounded-lg bg-white p-4 shadow-md">
+      <div class="h-44 ">
+        <img class="h-full w-full rounded-lg" src="${plantCard.image}" alt="">
+      </div>
+      <div class="mt-3 space-y-2">
+        <h2 class="font-bold cursor-pointer hover:text-blue-700 w-fit"  onclick="plantDetails(${plantCard.id})">${plantCard.name}</h2>
+        <p class="text-sm text-justify text-gray-600">${plantCard.description}</p>
+        <div class="flex justify-between items-center">
+          <span class="bg-[#DCFCE7] py-2 px-4 rounded-full font-semibold">${plantCard.category}</span>
+          <span class="font-semibold">৳${plantCard.price}</span>
+        </div>
+      </div>
+      <button
+        class="btn bg-[#15803D] w-full rounded-full text-white text-base font-semibold lg:p-6 h-8 border-none shadow-none mt-3"
+      >
+        Add to Cart
+      </button>
+    </div> 
+    `;
+    plantCardContainer.append(cardContainer);
+  });
+};
+
+//default display all plants function call
+defaultLoadPlants();
 
 //Load All plants
 const allPlants = () => {
@@ -60,7 +104,7 @@ const plantsByCategory = (id) => {
     });
 };
 
-//display plants by category
+//display plants
 const displayPlants = (plantCards) => {
   const plantCardContainer = document.getElementById("plant-card-container");
   plantCardContainer.innerHTML = "";
@@ -121,7 +165,7 @@ const displayPlantDetails = (details) => {
     </div>
   </div>
   `;
-  modal.append(detailsCard)
+  modal.append(detailsCard);
   modal.showModal();
 };
 
