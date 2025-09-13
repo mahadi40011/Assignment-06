@@ -6,6 +6,18 @@ const removeActiveClass = () => {
   );
 };
 
+//loading spinner
+const loading = (status) => {
+  if(status === true){
+    document.getElementById("loading").classList.remove("hidden")
+    document.getElementById("plant-card-container").classList.add("hidden")
+  }
+  else{
+    document.getElementById("plant-card-container").classList.remove("hidden")
+    document.getElementById("loading").classList.add("hidden")
+  }
+}
+
 //Load all Category buttons
 const loadCategoryBtns = () => {
   fetch("https://openapi.programming-hero.com/api/categories")
@@ -38,6 +50,7 @@ const displayCategoryBtns = (categoryBtns) => {
 
 //load default plans
 const defaultLoadPlants = () => {
+  loading(true)
   fetch("https://openapi.programming-hero.com/api/plants")
     .then((res) => res.json())
     .then((data) => {
@@ -68,7 +81,7 @@ const displayDefault = (plantCards) => {
           <span class="bg-[#DCFCE7] py-1 px-3 rounded-xl text-[#15803D] border font-semibold">${
             plantCard.category
           }</span>
-          <span class="font-semibold">৳${plantCard.price}</span>
+          <span class="font-bold">৳${plantCard.price}</span>
         </div>
       </div>
       <button onclick="addTOCart({name:'${plantCard.name}', price:${plantCard.price}})" class="btn bg-[#15803D] w-full rounded-full text-white text-base font-semibold lg:p-6 h-8 border-none shadow-none mt-3">Add to Cart</button>
@@ -76,6 +89,7 @@ const displayDefault = (plantCards) => {
     `;
     plantCardContainer.append(cardContainer);
   });
+  loading(false)
 };
 
 //default display all plants function call
@@ -83,6 +97,7 @@ defaultLoadPlants();
 
 //Load All plants
 const allPlants = () => {
+  loading(true)
   fetch("https://openapi.programming-hero.com/api/plants")
     .then((res) => res.json())
     .then((data) => {
@@ -95,6 +110,7 @@ const allPlants = () => {
 
 // Load plants by categories
 const plantsByCategory = (id) => {
+  loading(true)
   fetch(`https://openapi.programming-hero.com/api/category/${id}`)
     .then((res) => res.json())
     .then((data) => {
@@ -128,7 +144,7 @@ const displayPlants = (plantCards) => {
           <span class="bg-[#DCFCE7] py-1 px-3 rounded-xl text-[#15803D] border font-semibold">${
             plantCard.category
           }</span>
-          <span class="font-semibold">৳${plantCard.price}</span>
+          <span class="font-bold">৳${plantCard.price}</span>
         </div>
       </div>
       <button onclick="addTOCart({name:'${plantCard.name}', price:${plantCard.price}})" class="btn bg-[#15803D] w-full rounded-full text-white text-base font-semibold lg:p-6 h-8 border-none shadow-none mt-3">Add to Cart</button>
@@ -136,6 +152,7 @@ const displayPlants = (plantCards) => {
     `;
     plantCardContainer.append(cardContainer);
   });
+  loading(false)
 };
 
 //Load Plants details
@@ -208,9 +225,9 @@ const generateCart = () => {
     <div class="bg-[#F0FDF4] py-2 px-3 rounded-lg">
       <div class="flex justify-between items-center">
         <h4 class="font-bold lg:text-xl text-lg">${item.name}</h4>
-        <i onclick="removeFromCart('${item.name}')"
-          class="fa-solid fa-xmark cursor-pointer bg-[#FACC15] hover:bg-[#15803D] hover:text-white rounded-full"
-        ></i>
+        <div class="cursor-pointer bg-[#FACC15] hover:bg-[#15803D] hover:text-white rounded w-6 inline-block text-center">
+          <i onclick="removeFromCart('${item.name}')" class="fa-solid fa-xmark "></i>
+        </div>
       </div>
       <div class="flex justify-between items-center">
         <h2 class="font-bold lg:text-base text-sm">
