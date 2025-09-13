@@ -40,9 +40,8 @@ const displayCategoryBtns = (categoryBtns) => {
 const defaultLoadPlants = () => {
   fetch("https://openapi.programming-hero.com/api/plants")
     .then((res) => res.json())
-    .then((data) =>  {
-      removeActiveClass();
-      displayDefault(data.plants)
+    .then((data) => {
+      displayDefault(data.plants);
     });
 };
 
@@ -59,18 +58,20 @@ const displayDefault = (plantCards) => {
         <img class="h-full w-full rounded-lg" src="${plantCard.image}" alt="">
       </div>
       <div class="mt-3 space-y-2">
-        <h2 class="font-bold cursor-pointer hover:text-blue-700 w-fit"  onclick="plantDetails(${plantCard.id})">${plantCard.name}</h2>
-        <p class="text-sm text-justify text-gray-600">${plantCard.description}</p>
+        <h2 class="font-bold cursor-pointer hover:text-blue-700 w-fit"  onclick="plantDetails(${
+          plantCard.id
+        })">${plantCard.name}</h2>
+        <p class="text-sm text-justify text-gray-600">${
+          plantCard.description
+        }</p>
         <div class="flex justify-between items-center">
-          <span class="bg-[#DCFCE7] py-2 px-4 rounded-full font-semibold">${plantCard.category}</span>
+          <span class="bg-[#DCFCE7] py-1 px-3 rounded-xl text-[#15803D] border font-semibold">${
+            plantCard.category
+          }</span>
           <span class="font-semibold">৳${plantCard.price}</span>
         </div>
       </div>
-      <button
-        class="btn bg-[#15803D] w-full rounded-full text-white text-base font-semibold lg:p-6 h-8 border-none shadow-none mt-3"
-      >
-        Add to Cart
-      </button>
+      <button onclick="addTOCart({name:'${plantCard.name}', price:${plantCard.price}})" class="btn bg-[#15803D] w-full rounded-full text-white text-base font-semibold lg:p-6 h-8 border-none shadow-none mt-3">Add to Cart</button>
     </div> 
     `;
     plantCardContainer.append(cardContainer);
@@ -117,18 +118,20 @@ const displayPlants = (plantCards) => {
         <img class="h-full w-full rounded-lg" src="${plantCard.image}" alt="">
       </div>
       <div class="mt-3 space-y-2">
-        <h2 class="font-bold cursor-pointer hover:text-blue-700 w-fit"  onclick="plantDetails(${plantCard.id})">${plantCard.name}</h2>
-        <p class="text-sm text-justify text-gray-600">${plantCard.description}</p>
+        <h2 class="font-bold cursor-pointer hover:text-blue-700 w-fit"  onclick="plantDetails(${
+          plantCard.id
+        })">${plantCard.name}</h2>
+        <p class="text-sm text-justify text-gray-600">${
+          plantCard.description
+        }</p>
         <div class="flex justify-between items-center">
-          <span class="bg-[#DCFCE7] py-2 px-4 rounded-full font-semibold">${plantCard.category}</span>
+          <span class="bg-[#DCFCE7] py-1 px-3 rounded-xl text-[#15803D] border font-semibold">${
+            plantCard.category
+          }</span>
           <span class="font-semibold">৳${plantCard.price}</span>
         </div>
       </div>
-      <button
-        class="btn bg-[#15803D] w-full rounded-full text-white text-base font-semibold lg:p-6 h-8 border-none shadow-none mt-3"
-      >
-        Add to Cart
-      </button>
+      <button onclick="addTOCart({name:'${plantCard.name}', price:${plantCard.price}})" class="btn bg-[#15803D] w-full rounded-full text-white text-base font-semibold lg:p-6 h-8 border-none shadow-none mt-3">Add to Cart</button>
     </div> 
     `;
     plantCardContainer.append(cardContainer);
@@ -167,6 +170,61 @@ const displayPlantDetails = (details) => {
   `;
   modal.append(detailsCard);
   modal.showModal();
+};
+
+// cart section
+//empty array, ekhane item gulo object hishebe thakbe
+let cartDataArray = [];
+
+//item cartDataArray te add hobe. (add to Button click hole)
+const addTOCart = (item) => {
+  const have = cartDataArray.find((i) => i.name === item.name);
+  if (have) {
+    have.quantity += 1;
+  } else {
+    item.quantity = 1;
+    cartDataArray.push(item);
+  }
+  generateCart();
+};
+
+//item cartDataArray theke remove hobe (cross button click hole)
+const removeFromCart = (itemName) => {
+  cartDataArray = cartDataArray.filter((i) => i.name !== itemName);
+  generateCart();
+};
+
+//all cartDataArray object cart er design e show korbe
+const generateCart = () => {
+  const cartContainer = document.getElementById("cart-container");
+  cartContainer.innerHTML = "";
+  let total = 0;
+
+  cartDataArray.forEach((item) => {
+    const subtotal = item.price * item.quantity;
+    total += subtotal;
+    const itemCart = document.createElement("div");
+    itemCart.innerHTML = `
+    <div class="bg-[#F0FDF4] py-2 px-3 rounded-lg">
+      <div class="flex justify-between items-center">
+        <h4 class="font-bold lg:text-xl text-lg">${item.name}</h4>
+        <i onclick="removeFromCart('${item.name}')"
+          class="fa-solid fa-xmark cursor-pointer bg-[#FACC15] hover:bg-[#15803D] hover:text-white rounded-full"
+        ></i>
+      </div>
+      <div class="flex justify-between items-center">
+        <h2 class="font-bold lg:text-base text-sm">
+          Subtotal: <span>৳${subtotal}</span>
+        </h2>
+        <p class="font-semibold lg:text-base text-sm">
+          <span>৳${item.price}</span> x <span>${item.quantity}</span>
+        </p>
+      </div>
+    </div> 
+    `;
+    cartContainer.append(itemCart);
+  });
+  document.getElementById("total").textContent = total;
 };
 
 loadCategoryBtns();

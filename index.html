@@ -135,25 +135,10 @@
           >
             <div class="flex justify-between items-center lg:mb-4 mb-2">
               <h2 class="font-bold lg:text-2xl text-xl">Carts</h2>
-              <h2 class="font-bold lg:text-2xl text-xl">Total: ৳345655</h2>
+              <h2 class="font-bold lg:text-2xl text-xl">Total: ৳<span id="total">0</span></h2>
             </div>
-            <div class="flex flex-col gap-3 h-[92%] overflow-y-auto">
-              <div class="bg-[#F0FDF4] py-2 px-3 rounded-lg">
-                <div class="flex justify-between items-center">
-                  <h4 class="font-bold lg:text-xl text-lg">fello misan</h4>
-                  <i
-                    class="fa-solid fa-xmark cursor-pointer bg-[#FACC15] hover:bg-[#15803D] hover:text-white rounded-full"
-                  ></i>
-                </div>
-                <div class="flex justify-between items-center">
-                  <h2 class="font-semibold lg:text-base text-sm">
-                    Subtotal: <span>৳1343</span>
-                  </h2>
-                  <p class="font-semibold lg:text-base text-sm">
-                    <span>৳400</span> x <span>2</span>
-                  </p>
-                </div>
-              </div>
+            <div id="cart-container" class="flex flex-col gap-3 h-[92%] overflow-y-auto">
+              <!-- card data load from js & display here -->
             </div>
           </div>
         </div>
